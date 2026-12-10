@@ -17,7 +17,7 @@ import tr.edu.sakarya.bil002.model.AccountStatus;
 import tr.edu.sakarya.bil002.service.AccountService;
 
 /**
- * Para çekme, transfer ve hesap durumu senaryolarının adımları.
+ * Hesap açma, para çekme, transfer, hesap durumu ve faiz senaryolarının adımları.
  * When adımları hatayı saklar; işlemin başarılı mı reddedilmiş mi olduğuna Then adımları karar verir.
  */
 public class HesapIslemleriAdimlari {
@@ -94,6 +94,16 @@ public class HesapIslemleriAdimlari {
     @When("hesap kapatılır")
     public void hesapKapatilir() {
         dene(() -> accountService.closeAccount(hesapNo));
+    }
+
+    @When("{string} adına {double} TL ile {string} türünde hesap açılır")
+    public void hesapAcilir(String ad, double bakiye, String tur) {
+        dene(() -> hesapNo = accountService.createAccount(ad, tur, bakiye).getAccountNumber());
+    }
+
+    @When("hesaba aylık faiz uygulanır")
+    public void faizUygulanir() {
+        dene(() -> accountService.calculateInterest(hesapNo));
     }
 
     // ===================== Then: beklenen sonuç =====================
