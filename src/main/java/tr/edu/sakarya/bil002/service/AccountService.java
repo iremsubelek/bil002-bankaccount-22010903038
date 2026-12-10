@@ -72,6 +72,12 @@ public class AccountService {
     public List<Account> getAllAccounts() {
         return accountRepository.findAll();
     }
+    @Transactional(readOnly = true)
+    public List<Account> findByOwner(String owner) {
+        return accountRepository.findAll().stream()
+                .filter(account -> account.getOwnerName().contains(owner))
+                .toList();
+    }
 
     @Transactional
     public Account deposit(String accountNumber, Double amount) {
