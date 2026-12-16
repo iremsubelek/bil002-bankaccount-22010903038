@@ -373,11 +373,11 @@ HTML raporu 1 saniyelik aralıkla üretildi (`-Jjmeter.reportgenerator.overall_g
 
 `.github/workflows/ci.yml` her push'ta (`main`, `develop`) şu adımları çalıştırır: Checkstyle → derleme → `@hata` olmayan testler (geçmek zorunda) → `@hata` testleri (kırmızı olmaları beklenir, `continue-on-error`) → özet → JaCoCo raporu. Teslimdeki son commit'te pipeline yeşildir; README'deki durum rozeti (badge) güncel sonucu gösterir.
 
-Summary sayfasındaki `@hata` özeti (son commit): toplam **36**, hatayı yakalayan (kırmızı) **36**, geçen **0**.
+Summary sayfasındaki `@hata` özeti (çalışma #11, commit `461e578`): toplam **36**, hatayı yakalayan (kırmızı) **36**, geçen **0**. Bu çalışmadan sonra atılan commit'ler yalnızca rapor, görsel ve README dosyalarını günceller; `src/` altında değişiklik yoktur.
 
 Çalışma sayfasında görünen "1 error: Process completed with exit code 1" notu hata değildir: `@hata` testlerinin kırmızı olması beklenen bir sonuçtur ve bu adım `continue-on-error` ile çalıştığı için çalışmanın durumu **Success** olarak kalır.
 
-![Actions çalışma listesi: son commit yeşil](img/actions-calisma-listesi.png)
+![Actions çalışma listesi: #11 (461e578) yeşil, öncesindeki tüm çalışmalar yeşil](img/actions-calisma-listesi.png)
 
 ![Actions Summary @hata özeti](img/actions-summary.png)
 
@@ -673,7 +673,7 @@ Destek sınıfları: `Tarayici` (Chrome'u açar/kapatır, `-Dheadless=true` ile 
 | Giriş sonrası mesaj, sayfa henüz yenilenmeden eski sayfadan okunabilir (zamanlama) | Tıklamadan önce sayfanın kökü (`html`) alınıyor; tıklamadan sonra bu kökün eskimesi, yani eski sayfanın gitmesi bekleniyor |
 | Bilgi mesajının metninde kapatma işareti (×) da geliyor | `bilgiMesaji()` metodu işareti temizleyip karşılaştırıyor |
 | Dinamik içerik: 2 numaralı sayfada sonuç öğesi başta hiç yok | Öğe aranmadan önce görünür olması bekleniyor; "görünmemeli" kontrolü `findElements` ile istisnasız yapılıyor |
-| GitHub Actions'ta giriş/çıkış testleri aralıklı kırmızı oldu (ilk iki düzeltme denemesi sırasındaki 10 çalışmanın 3'ünde) | İki ayrı sebep bulundu. (1) Çıkış testinde tıklama sayfayı değiştirmedi: 15 sn zaman aşımı, ekran görüntüsünde tarayıcı hâlâ Secure Area sayfasındaydı; bu sebep kesin olarak kanıtlanamadı. (2) Giriş testinde tıklama sayfayı değiştirdi ama "eski öğe eskidi mi" kontrolü Chrome'un `Node with given id does not belong to the document` hatasıyla düştü (test kodunun zamanlama hatası). Çözüm: sayfa değişimi `html` kökünün eskimesiyle izleniyor ve bu hata "sayfa değişti" sayılıyor; düğme her denemede yeniden aranıyor; ilk tıklama işe yaramazsa JavaScript ile tekrarlanıyor; zaman aşımı mesajı denemeleri yazıyor. Düzeltmeden sonra art arda 6 çalışma yeşil (güncel durum için repodaki Actions sekmesine bakınız) |
+| GitHub Actions'ta giriş/çıkış testleri aralıklı kırmızı oldu (ilk iki düzeltme denemesi sırasındaki 10 çalışmanın 3'ünde) | İki ayrı sebep bulundu. (1) Çıkış testinde tıklama sayfayı değiştirmedi: 15 sn zaman aşımı, ekran görüntüsünde tarayıcı hâlâ Secure Area sayfasındaydı; bu sebep kesin olarak kanıtlanamadı. (2) Giriş testinde tıklama sayfayı değiştirdi ama "eski öğe eskidi mi" kontrolü Chrome'un `Node with given id does not belong to the document` hatasıyla düştü (test kodunun zamanlama hatası). Çözüm: sayfa değişimi `html` kökünün eskimesiyle izleniyor ve bu hata "sayfa değişti" sayılıyor; düğme her denemede yeniden aranıyor; ilk tıklama işe yaramazsa JavaScript ile tekrarlanıyor; zaman aşımı mesajı denemeleri yazıyor. Düzeltmeden sonra art arda 12 çalışma yeşil (#12–#23: 2 push, 10 elle başlatılan; ekran görüntüsü aşağıda, güncel durum için repodaki Actions sekmesine bakınız) |
 | Türkçe Windows'ta büyük/küçük harf dönüşümü (i/İ) sorun çıkarabilir | Surefire `argLine` ile testler İngilizce yerel ayarla ve UTF-8 ile çalıştırılıyor |
 | Kırılgan konum belirleyiciler | Mümkün olan yerde `id` ve form içi CSS seçicileri (`form#login input#username`) kullanıldı |
 | Chrome sürümü Selenium'un bildiği CDP sürümünden yeni olduğu için uyarı | Testleri etkilemiyor; sürücüyü Selenium Manager otomatik yönetiyor |
